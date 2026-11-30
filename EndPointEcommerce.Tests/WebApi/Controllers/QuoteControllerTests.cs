@@ -133,7 +133,7 @@ public class QuoteControllerTests : IntegrationTests
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal("Set-Cookie", response.Headers.First().Key);
-        Assert.Contains(".AspNetCore.Identity.Application", response.Headers.First().Value.First());
+        Assert.Contains(".EndPointEcommerce.WebApi.Identity", response.Headers.First().Value.First());
 
         return response;
     }

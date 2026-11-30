@@ -59,6 +59,7 @@ public class Program
 
         builder.Services.ConfigureApplicationCookie(options =>
         {
+            options.Cookie.Name = ".EndPointEcommerce.AdminPortal.Identity";
             options.AccessDeniedPath = new PathString("/Account/AccessDenied");
             options.LoginPath = new PathString("/Account/Login");
             options.LogoutPath = new PathString("/Account/Logout");
