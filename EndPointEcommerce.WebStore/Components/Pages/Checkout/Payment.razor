@@ -81,17 +81,25 @@
         {
             objRef = DotNetObjectReference.Create(this);
 
-            module = await JS.InvokeAsync<IJSObjectReference>(
-                "import", "./Components/Pages/Checkout/Payment.razor.js"
-            );
+            try
+            {
+                module = await JS.InvokeAsync<IJSObjectReference>(
+                    "import", "./Components/Pages/Checkout/Payment.razor.js"
+                );
 
-            await module.InvokeVoidAsync(
-                "initializeAuthNetAcceptJs",
-                objRef,
-                Config["AuthNetEnvironment"] ?? "Sandbox",
-                Config["AuthNetLoginId"],
-                Config["AuthNetClientKey"]
-            );
+                await module.InvokeVoidAsync(
+                    "initializeAuthNetAcceptJs",
+                    objRef,
+                    Config["AuthNetEnvironment"] ?? "Sandbox",
+                    Config["AuthNetLoginId"],
+                    Config["AuthNetClientKey"]
+                );
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error initializing AuthNet: {ex.Message}");
+                Navigation.NavigateTo("/cart");
+            }
         }
     }
 

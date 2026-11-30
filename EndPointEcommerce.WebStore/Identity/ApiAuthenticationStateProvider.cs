@@ -29,7 +29,12 @@ public class ApiAuthenticationStateProvider : AuthenticationStateProvider
 
     public async Task<bool> IsUserAuthenticated()
     {
+        // Disable this warning. This warning is there to prevent stale authentication state from being used.
+        // In this case, we dont store any authentication state, instead, we always fetch from the API.
+        #pragma warning disable BL0013
         var authState = await GetAuthenticationStateAsync();
+        #pragma warning restore BL0013
+
         return authState.User.Identity?.IsAuthenticated ?? false;
     }
 
