@@ -10,6 +10,7 @@ namespace EndPointEcommerce.Domain.Interfaces;
 public interface IQuoteRepository : IBaseRepository<Quote>
 {
     Task<Quote?> FindOpenByIdAsync(int id);
+    Task<Quote?> FindOpenByGuidAsync(Guid guid);
     Task<Quote?> FindOpenByCustomerIdAsync(int customerId);
     Task<Quote> CreateNewAsync(int? customerId);
 }

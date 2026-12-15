@@ -34,6 +34,15 @@ public class QuoteRepository : BaseAuditRepository<Quote>, IQuoteRepository
             .FirstOrDefaultAsync();
     }
 
+    public async Task<Quote?> FindOpenByGuidAsync(Guid guid)
+    {
+        return await DbSet()
+            .IncludeEverything()
+            .Where(x => x.IsOpen)
+            .Where(x => x.Guid == guid)
+            .FirstOrDefaultAsync();
+    }
+
     public async Task<Quote?> FindOpenByCustomerIdAsync(int customerId)
     {
         return await DbSet()

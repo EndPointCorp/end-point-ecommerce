@@ -50,9 +50,10 @@ namespace EndPointEcommerce.WebApi.Controllers
 
         // GET: api/Quote
         [HttpGet]
-        public async Task<ActionResult<Quote>> GetQuote()
-        {
-            var quote = await _quoteResolver.ResolveQuote(User, Request);
+        public async Task<ActionResult<Quote>> GetQuote(
+            [FromQuery] string? quoteGuid
+        ) {
+            var quote = await _quoteResolver.ResolveQuote(User, Request, quoteGuid);
             if (quote == null) return NotFound(new ErrorMessage("Quote not found"));
 
             _quoteCookieManager.SetQuoteIdCookie(Response, quote.Id);
