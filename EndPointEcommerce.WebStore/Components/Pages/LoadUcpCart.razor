@@ -1,0 +1,35 @@
+﻿@page "/load-ucp-cart/{Guid:guid}"
+
+@using EndPointEcommerce.WebStore.Api
+@using EndPointEcommerce.WebStore.State
+
+@inject NavigationManager Navigation
+@inject IApiClient ApiClient
+@inject QuoteStateContainer QuoteState
+@inject AlertStateContainer AlertState
+
+<PageTitle>Loading your shopping cart... - End Point Ecommerce</PageTitle>
+
+<p>Loading your shopping cart...</p>
+
+@code {
+    [Parameter]
+    public Guid Guid { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ApiClient.GetQuote(Guid);
+        await QuoteState.LoadQuote();
+
+        if (QuoteState.IsQuoteEmpty)
+        {
+            _ = AlertState.SetMessage("Your shopping cart is empty.");
+        }
+        else
+        {
+            _ = AlertState.SetMessage("Your shopping cart has been successfully loaded.");
+        }
+
+        Navigation.NavigateTo("/cart");
+    }
+}
