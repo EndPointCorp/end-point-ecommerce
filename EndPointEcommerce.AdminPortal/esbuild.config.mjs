@@ -26,6 +26,7 @@ const jsFiles = [
   { entry: './JavaScript/products.index.js', outfile: './wwwroot/js/products.index.js' },
   { entry: './JavaScript/quotes.form.js', outfile: './wwwroot/js/quotes.form.js' },
   { entry: './JavaScript/quotes.index.js', outfile: './wwwroot/js/quotes.index.js' },
+  { entry: './JavaScript/settings.index.js', outfile: './wwwroot/js/settings.index.js' },
   { entry: './JavaScript/site.js', outfile: './wwwroot/js/site.js' },
   { entry: './JavaScript/users.form.js', outfile: './wwwroot/js/users.form.js' },
   { entry: './JavaScript/users.index.js', outfile: './wwwroot/js/users.index.js' },
