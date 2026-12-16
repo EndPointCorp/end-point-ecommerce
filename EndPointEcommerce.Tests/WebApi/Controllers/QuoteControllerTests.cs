@@ -237,6 +237,63 @@ public class QuoteControllerTests : IntegrationTests
     }
 
     [Fact]
+    public async Task GetQuote_ReturnsQuote_WhenGivenAnExistingGuid()
+    {
+        // Arrange
+        const string apiKey = "test-key";
+        dbContext.Settings.Single(setting => setting.Key == Setting.GoogleUcpApiKey).Value = apiKey;
+        dbContext.SaveChanges();
+
+        var product = CreateNewProduct();
+        using var ucpClient = CreateHttpClient();
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/api/Ucp/Carts")
+        {
+            Content = JsonContent.Create(new
+            {
+                line_items = new[] { new { item = new { id = product.Id.ToString() }, quantity = 2 } }
+            })
+        };
+        request.Headers.Add("X-API-Key", apiKey);
+        using var ucpResponse = await ucpClient.SendAsync(request);
+        Assert.Equal(HttpStatusCode.OK, ucpResponse.StatusCode);
+
+        var cart = await ucpResponse.Content.ReadFromJsonAsync<EndPointEcommerce.WebApi.ResourceModels.UcpCartResponse>();
+        Assert.NotNull(cart);
+        Assert.True(Guid.TryParse(cart.Id, out var guid));
+        var expectedQuoteId = dbContext.Quotes.Single(quote => quote.Guid == guid).Id;
+        using var client = CreateHttpClient();
+
+        // Act
+        var response = await client.GetAsync($"/api/Quote?guid={cart.Id}");
+
+        // Assert
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var quote = await response.Content.ReadFromJsonAsync<EndPointEcommerce.WebApi.ResourceModels.Quote>();
+        Assert.NotNull(quote);
+        Assert.Equal(expectedQuoteId, quote.Id);
+        var item = Assert.Single(quote.Items);
+        Assert.Equal(product.Id, item.ProductId);
+        Assert.Equal(2, item.Quantity);
+    }
+
+    [Fact]
+    public async Task GetQuote_ReturnsNotFound_WhenGivenANonexistentGuid()
+    {
+        // Arrange
+        dbContext.Quotes.Add(new Quote());
+        dbContext.SaveChanges();
+
+        var client = CreateHttpClient();
+        var nonexistentGuid = Guid.NewGuid();
+
+        // Act
+        var response = await client.GetAsync($"/api/Quote?guid={nonexistentGuid}");
+
+        // Assert
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
     public async Task GetQuote_ReturnsNotFound_WhenNoQuoteHasBeenCreated_BecauseThereIsNoCookie()
     {
         // Arrange
