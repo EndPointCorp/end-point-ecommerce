@@ -18,8 +18,8 @@ public static class DbContextOptionsBuilderExtensions
         if (isDevelopment)
         {
             options
-                .EnableDetailedErrors()
-                .EnableSensitiveDataLogging();
+                .EnableDetailedErrors();
+                // .EnableSensitiveDataLogging();
         }
     }
 }
