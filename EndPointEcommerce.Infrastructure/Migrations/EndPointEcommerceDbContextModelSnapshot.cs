@@ -17,7 +17,7 @@ partial class EndPointEcommerceDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214020057_AddGuidToQuotes";
+    public override string LastMigrationId => "20261216165553_AddSettings";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -2585,6 +2585,43 @@ partial class EndPointEcommerceDbContextModelSnapshot : ModelSnapshot
                     .HasDatabaseName("ix_quote_items_quote_id");
 
                 b.ToTable("quote_items");
+            });
+
+        modelBuilder.Entity("EndPointEcommerce.Domain.Entities.Setting", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer")
+                    .HasColumnName("id");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<string>("Key")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("character varying(128)")
+                    .HasColumnName("key");
+
+                b.Property<string>("Value")
+                    .HasMaxLength(256)
+                    .HasColumnType("character varying(256)")
+                    .HasColumnName("value");
+
+                b.HasKey("Id")
+                    .HasName("pk_settings");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("ix_settings_key");
+
+                b.ToTable("settings");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        Key = "GoogleUcpApiKey"
+                    });
             });
 
         modelBuilder.Entity("EndPointEcommerce.Domain.Entities.SiteContent", b =>

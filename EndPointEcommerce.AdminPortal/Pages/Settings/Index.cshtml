@@ -1,0 +1,56 @@
+@page
+@model EndPointEcommerce.AdminPortal.Pages.Settings.IndexModel
+
+@{
+    ViewData["Title"] = "Google UCP API Key";
+}
+
+<div class="container-fluid px-4">
+    <form method="post">
+        <div class="row py-4">
+            <div class="col">
+                <h2>Google UCP API Key</h2>
+                <p>Configure the key Google must send in the <code>X-API-Key</code> request header.</p>
+            </div>
+            <div class="col">
+                <button type="submit" asp-page-handler="Save" class="btn btn-primary float-end me-2">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save
+                </button>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <label asp-for="GoogleUcpApiKey" class="form-label">API key</label>
+                <div class="input-group">
+                    <input id="GoogleUcpApiKey"
+                           name="GoogleUcpApiKey"
+                           type="password"
+                           class="form-control"
+                           value="@Model.GoogleUcpApiKey"
+                           maxlength="256"
+                           autocomplete="off"
+                           autocapitalize="off"
+                           spellcheck="false"
+                           aria-describedby="apiKeyHelp" />
+                    <button id="toggleApiKeyVisibility"
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            aria-controls="GoogleUcpApiKey"
+                            aria-pressed="false">
+                        Show
+                    </button>
+                </div>
+                <span asp-validation-for="GoogleUcpApiKey" class="text-danger"></span>
+                <div id="apiKeyHelp" class="form-text">
+                    The saved key is shown masked. Leave the field blank and save to clear it and disable UCP cart creation.
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/settings.index.js" asp-append-version="true"></script>
+}

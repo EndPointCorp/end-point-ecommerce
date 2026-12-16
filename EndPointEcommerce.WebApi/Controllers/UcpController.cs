@@ -6,6 +6,7 @@ using EndPointEcommerce.WebApi.Services;
 using EndPointEcommerce.Domain.Services;
 using EndPointEcommerce.Domain.Exceptions;
 using EndPointEcommerce.Domain.Interfaces;
+using EndPointEcommerce.Domain.Entities;
 
 namespace EndPointEcommerce.WebApi.Controllers
 {
@@ -15,11 +16,20 @@ namespace EndPointEcommerce.WebApi.Controllers
     {
         private readonly IQuoteRepository _quoteRepository;
         private readonly IProductRepository _productRepository;
+        private readonly ISettingRepository _settingRepository;
+        private readonly ILogger<UcpController> _logger;
 
-        public UcpController(IQuoteRepository quoteRepository, IProductRepository productRepository)
+        public UcpController(
+            IQuoteRepository quoteRepository,
+            IProductRepository productRepository,
+            ISettingRepository settingRepository,
+            ILogger<UcpController> logger
+        )
         {
             _quoteRepository = quoteRepository;
             _productRepository = productRepository;
+            _settingRepository = settingRepository;
+            _logger = logger;
         }
 
         // POST: api/Ucp/Carts
@@ -28,15 +38,25 @@ namespace EndPointEcommerce.WebApi.Controllers
             [FromHeader(Name = "X-API-Key")] string? apiKey,
             [FromBody] UcpCartRequest payload
         ) {
+            if (Request.Headers["X-API-Key"].Count != 1 || string.IsNullOrWhiteSpace(apiKey) || apiKey.Length > 256)
+            {
+                return Unauthorized();
+            }
+
+            var setting = await _settingRepository.FindByKeyAsync(Setting.GoogleUcpApiKey);
+            if (setting is null)
+            {
+                _logger.LogError("The Google UCP API key setting is missing from the database.");
+                return Unauthorized();
+            }
+
+            if (string.IsNullOrWhiteSpace(setting.Value) || apiKey != setting.Value)
+            {
+                return Unauthorized();
+            }
+
             try
             {
-                // TODO: implement actual api vey validation
-                // TODO: Move this logic out of this controller
-                if (string.IsNullOrEmpty(apiKey) || apiKey != "test_api_key")
-                {
-                    return Unauthorized();
-                }
-
                 var quote = new Domain.Entities.Quote { IsOpen = true };
 
                 foreach (var item in payload.LineItems)
