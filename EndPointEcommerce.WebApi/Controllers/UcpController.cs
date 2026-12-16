@@ -78,7 +78,7 @@ namespace EndPointEcommerce.WebApi.Controllers
                 var response = new UcpCartResponse
                 {
                     Id = quote.Guid.ToString(),
-                    LineItems = quote.Items.Select(item => new UcpCartResponse.UcpCartLineItem
+                    LineItems = quote.Items.Select(item => new UcpCartResponse.UcpCartResponseLineItem
                     {
                         Id = item.Id.ToString(),
                         Item = new()

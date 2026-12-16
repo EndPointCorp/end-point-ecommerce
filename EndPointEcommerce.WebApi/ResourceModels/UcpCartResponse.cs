@@ -13,7 +13,7 @@ public class UcpCartResponse
     public string Id { get; set; } = default!;
 
     [JsonPropertyName("line_items")]
-    public List<UcpCartLineItem> LineItems { get; set; } = [];
+    public List<UcpCartResponseLineItem> LineItems { get; set; } = [];
 
     [JsonPropertyName("currency")]
     public string Currency { get; set; } = default!;
@@ -45,13 +45,13 @@ public class UcpCartResponse
         }
     }
 
-    public class UcpCartLineItem
+    public class UcpCartResponseLineItem
     {
         [JsonPropertyName("id")]
         public string Id { get; set; } = default!;
 
         [JsonPropertyName("item")]
-        public UcpCartItem Item { get; set; } = default!;
+        public UcpCartResponseItem Item { get; set; } = default!;
 
         [JsonPropertyName("quantity")]
         public int Quantity { get; set; }
@@ -59,7 +59,7 @@ public class UcpCartResponse
         [JsonPropertyName("totals")]
         public List<UcpCartTotal> Totals { get; set; } = [];
 
-        public class UcpCartItem
+        public class UcpCartResponseItem
         {
             [JsonPropertyName("id")]
             public string Id { get; set; } = default!;

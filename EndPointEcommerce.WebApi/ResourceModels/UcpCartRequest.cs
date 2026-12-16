@@ -9,13 +9,13 @@ public class UcpCartRequest
 {
     [Required]
     [JsonPropertyName("line_items")]
-    public List<UcpCartLineItem> LineItems { get; set; } = [];
+    public List<UcpCartRequestLineItem> LineItems { get; set; } = [];
 
-    public class UcpCartLineItem
+    public class UcpCartRequestLineItem
     {
         [Required]
         [JsonPropertyName("item")]
-        public UcpCartItem Item { get; set; } = default!;
+        public UcpCartRequestItem Item { get; set; } = default!;
 
         [Required]
         [JsonPropertyName("quantity")]
@@ -23,7 +23,7 @@ public class UcpCartRequest
         public int Quantity { get; set; } = 1;
     }
 
-    public class UcpCartItem
+    public class UcpCartRequestItem
     {
         [Required]
         [JsonPropertyName("id")]
