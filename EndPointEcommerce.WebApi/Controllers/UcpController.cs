@@ -18,18 +18,21 @@ namespace EndPointEcommerce.WebApi.Controllers
         private readonly IProductRepository _productRepository;
         private readonly ISettingRepository _settingRepository;
         private readonly ILogger<UcpController> _logger;
+        private readonly string _ucpContinueUrl;
 
         public UcpController(
             IQuoteRepository quoteRepository,
             IProductRepository productRepository,
             ISettingRepository settingRepository,
-            ILogger<UcpController> logger
+            ILogger<UcpController> logger,
+            IConfiguration config
         )
         {
             _quoteRepository = quoteRepository;
             _productRepository = productRepository;
             _settingRepository = settingRepository;
             _logger = logger;
+            _ucpContinueUrl = config["UcpContinueUrl"]!;
         }
 
         // POST: api/Ucp/Carts
@@ -114,8 +117,7 @@ namespace EndPointEcommerce.WebApi.Controllers
                             DisplayText = "Estimated total (taxes calculated at checkout)"
                         }
                     ],
-                    // TODO: Replace this placeholder with the configured storefront URL.
-                    ContinueUrl = $"https://business.example.com/checkout?cart={quote.Guid}",
+                    ContinueUrl = $"{_ucpContinueUrl}{quote.Guid}",
                     ExpiresAt = DateTimeOffset.UtcNow.AddDays(7)
                 };
 
