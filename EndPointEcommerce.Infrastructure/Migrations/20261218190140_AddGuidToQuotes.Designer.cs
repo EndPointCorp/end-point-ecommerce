@@ -13,8 +13,8 @@ using NpgsqlTypes;
 namespace EndPointEcommerce.Infrastructure.Migrations;
 
 [DbContext(typeof(EndPointEcommerceDbContext))]
-[Migration("20261214020057_AddGuidToQuotes")]
-partial class _20261214020057_AddGuidToQuotes
+[Migration("20261218190140_AddGuidToQuotes")]
+partial class _20261218190140_AddGuidToQuotes
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -2511,8 +2511,10 @@ partial class _20261214020057_AddGuidToQuotes
                     .HasColumnName("email");
 
                 b.Property<Guid>("Guid")
+                    .ValueGeneratedOnAdd()
                     .HasColumnType("uuid")
-                    .HasColumnName("guid");
+                    .HasColumnName("guid")
+                    .HasDefaultValueSql("gen_random_uuid()");
 
                 b.Property<bool>("IsOpen")
                     .HasColumnType("boolean")

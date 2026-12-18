@@ -17,7 +17,7 @@ partial class EndPointEcommerceDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261216165553_AddSettings";
+    public override string LastMigrationId => "20261218190220_AddSettings";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -2513,8 +2513,10 @@ partial class EndPointEcommerceDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("email");
 
                 b.Property<Guid>("Guid")
+                    .ValueGeneratedOnAdd()
                     .HasColumnType("uuid")
-                    .HasColumnName("guid");
+                    .HasColumnName("guid")
+                    .HasDefaultValueSql("gen_random_uuid()");
 
                 b.Property<bool>("IsOpen")
                     .HasColumnType("boolean")

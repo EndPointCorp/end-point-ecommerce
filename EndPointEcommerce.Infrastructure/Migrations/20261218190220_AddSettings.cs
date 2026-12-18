@@ -6,7 +6,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace EndPointEcommerce.Infrastructure.Migrations;
 
 /// <inheritdoc />
-public partial class _20261216165553_AddSettings : Migration
+public partial class _20261218190220_AddSettings : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

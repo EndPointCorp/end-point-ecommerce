@@ -70,6 +70,10 @@ public class EndPointEcommerceDbContext : DbContext
             .WithMany()
             .HasForeignKey(q => q.ShippingAddressId);
 
+        modelBuilder.Entity<Quote>()
+            .Property(q => q.Guid)
+            .HasDefaultValueSql("gen_random_uuid()");
+
         SeedData(modelBuilder);
     }
 
