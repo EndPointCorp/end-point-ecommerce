@@ -84,4 +84,56 @@ public class UcpCartResponse
         [JsonPropertyName("display_text")]
         public string? DisplayText { get; set; }
     }
+
+    public static UcpCartResponse FromEntity(Domain.Entities.Quote quote, string ucpContinueUrl)
+    {
+        return new UcpCartResponse
+        {
+            Id = quote.Guid.ToString(),
+            LineItems = quote.Items.Select(item => new UcpCartResponseLineItem
+            {
+                Id = item.Id.ToString(),
+                Item = new()
+                {
+                    Id = item.ProductId.ToString(),
+                    Title = item.Product.Name,
+                    Price = ToMinorUnits(item.UnitPrice)
+                },
+                Quantity = item.Quantity,
+                Totals =
+                [
+                    new()
+                    {
+                        Type = "subtotal",
+                        Amount = ToMinorUnits(item.TotalPrice)
+                    },
+                    new()
+                    {
+                        Type = "total",
+                        Amount = ToMinorUnits(item.Total)
+                    }
+                ]
+            }).ToList(),
+            Currency = "USD",
+            Totals =
+            [
+                new()
+                {
+                    Type = "subtotal",
+                    Amount = ToMinorUnits(quote.Subtotal)
+                },
+                new()
+                {
+                    Type = "total",
+                    Amount = ToMinorUnits(quote.Total),
+                    DisplayText = "Estimated total (taxes calculated at checkout)"
+                }
+            ],
+            ContinueUrl = $"{ucpContinueUrl}{quote.Guid}",
+            ExpiresAt = DateTimeOffset.UtcNow.AddDays(7)
+        };
+    }
+
+    private static long ToMinorUnits(decimal amount) =>
+        decimal.ToInt64(decimal.Round(amount * 100m, 0, MidpointRounding.AwayFromZero));
 }

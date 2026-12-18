@@ -12,5 +12,6 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IQuoteResolver, QuoteResolver>();
         services.AddScoped<IDataProtectorProxy, DataProtectorProxy>();
         services.AddScoped<IQuoteCookieManager, QuoteCookieManager>();
+        services.AddScoped<IUcpCartCreator, UcpCartCreator>();
     }
 }
