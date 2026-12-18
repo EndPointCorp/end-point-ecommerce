@@ -1,15 +1,15 @@
 // Copyright 2025 End Point Corporation. Apache License, version 2.0.
 
 ﻿import { DataTable } from 'simple-datatables';
-import { Chart } from 'chart.js';
+import Chart from 'chart.js/auto';
 
 window.addEventListener('DOMContentLoaded', _event => {
     const datatablesSimple = document.getElementById('table-orders');
     new DataTable(datatablesSimple);
 
     // Set new default font family and font color to mimic Bootstrap's default styling
-    Chart.defaults.global.defaultFontFamily = '-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
-    Chart.defaults.global.defaultFontColor = '#292b2c';
+    Chart.defaults.font.family = '-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+    Chart.defaults.color = '#292b2c';
 
     // Orders chart and data
     var ordersChartLabels = window.dashboardCharts.ordersChartLabels;
@@ -21,7 +21,8 @@ window.addEventListener('DOMContentLoaded', _event => {
         labels: ordersChartLabels,
         datasets: [{
             label: 'Orders',
-            lineTension: 0,
+            tension: 0,
+            fill: true,
             backgroundColor: 'rgba(2,117,216,0.2)',
             borderColor: 'rgba(2,117,216,1)',
             pointRadius: 5,
@@ -36,29 +37,31 @@ window.addEventListener('DOMContentLoaded', _event => {
         },
         options: {
         scales: {
-            xAxes: [{
-            time: {
-                unit: 'date'
-            },
-            gridLines: {
+            x: {
+            grid: {
                 display: false
             },
             ticks: {
                 maxTicksLimit: 7
             }
-            }],
-            yAxes: [{
+            },
+            y: {
+            min: 0,
             ticks: {
-                min: 0,
                 maxTicksLimit: 5
             },
-            gridLines: {
+            grid: {
                 color: 'rgba(0, 0, 0, .125)',
             }
-            }],
+            },
         },
-        legend: {
-            display: false
+        hover: {
+            mode: 'index'
+        },
+        plugins: {
+            legend: {
+                display: false
+            }
         }
         }
     });
@@ -73,7 +76,8 @@ window.addEventListener('DOMContentLoaded', _event => {
         labels: amountsChartLabels,
         datasets: [{
             label: 'Amount',
-            lineTension: 0,
+            tension: 0,
+            fill: true,
             backgroundColor: 'rgba(2,117,216,0.2)',
             borderColor: 'rgba(2,117,216,1)',
             pointRadius: 5,
@@ -88,29 +92,31 @@ window.addEventListener('DOMContentLoaded', _event => {
         },
         options: {
         scales: {
-            xAxes: [{
-            time: {
-                unit: 'date'
-            },
-            gridLines: {
+            x: {
+            grid: {
                 display: false
             },
             ticks: {
                 maxTicksLimit: 7
             }
-            }],
-            yAxes: [{
+            },
+            y: {
+            min: 0,
             ticks: {
-                min: 0,
                 maxTicksLimit: 5
             },
-            gridLines: {
+            grid: {
                 color: 'rgba(0, 0, 0, .125)',
             }
-            }],
+            },
         },
-        legend: {
-            display: false
+        hover: {
+            mode: 'index'
+        },
+        plugins: {
+            legend: {
+                display: false
+            }
         }
         }
     });

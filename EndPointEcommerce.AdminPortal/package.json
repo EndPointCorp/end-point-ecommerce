@@ -11,7 +11,7 @@
   "dependencies": {
     "@fortawesome/fontawesome-free": "7.3.1",
     "bootstrap": "5.3.9",
-    "chart.js": "2.9.4",
+    "chart.js": "4.6.3",
     "datatables.net-bs5": "3.1.8",
     "jquery": "4.1.0",
     "quill": "2.0.3",
