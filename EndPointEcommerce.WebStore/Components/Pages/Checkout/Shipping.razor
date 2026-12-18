@@ -161,7 +161,7 @@
             ShippingInput.BillingAddress = ShippingInput.ShippingAddress.Clone();
         }
 
-        if (!editContext.Validate()) return;
+        if (!await editContext.ValidateAsync()) return;
 
         await ApiClient.PutQuote(
             ShippingInput.Email,

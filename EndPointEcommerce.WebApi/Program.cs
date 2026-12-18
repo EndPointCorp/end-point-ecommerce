@@ -68,6 +68,11 @@ public class Program
         }).AddRoles<IdentityRole<int>>()
         .AddEntityFrameworkStores<EndPointEcommerceDbContext>();
 
+        builder.Services.ConfigureApplicationCookie(options =>
+        {
+            options.Cookie.Name = ".EndPointEcommerce.WebApi.Identity";
+        });
+
         builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
 
         builder.Services.AddDependencyInjectionServices();
