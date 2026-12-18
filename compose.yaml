@@ -66,6 +66,7 @@ services:
       - ConfirmEmailUrl=${WEB_STORE_CONFIRM_EMAIL_URL}
       - PasswordResetUrl=${WEB_STORE_PASSWORD_RESET_URL}
       - OrderDetailsUrl=${WEB_STORE_ORDER_DETAILS_URL}
+      - UcpContinueUrl=${WEB_STORE_UCP_CONTINUE_URL}
       - MailSettings__Server=${MAIL_SETTINGS_SERVER}
       - MailSettings__Port=${MAIL_SETTINGS_PORT}
       - MailSettings__SenderName=${MAIL_SETTINGS_SENDER_NAME}

@@ -13,6 +13,7 @@ public interface IApiClient
     Task<Product> GetProduct(int id);
     Task<List<Product>> GetProductsByCategoryId(int id);
     Task<Quote> GetQuote();
+    Task<Quote> GetQuote(Guid guid);
     Task<NoContent> PutQuote(string email, Address shippingAddress, Address billingAddress);
     Task<QuoteItem> PostQuoteItem(int productId, int quantity);
     Task<QuoteItem> PutQuoteItem(int id, int quantity);
@@ -96,6 +97,14 @@ public class ApiClient : IApiClient
     public async Task<Quote> GetQuote()
     {
         using var response = await _httpClient.GetAsync("api/Quote");
+        response.EnsureSuccessStatusCode();
+
+        return (await response.Content.ReadFromJsonAsync<Quote>())!;
+    }
+
+    public async Task<Quote> GetQuote(Guid guid)
+    {
+        using var response = await _httpClient.GetAsync($"api/Quote?guid={guid}");
         response.EnsureSuccessStatusCode();
 
         return (await response.Content.ReadFromJsonAsync<Quote>())!;

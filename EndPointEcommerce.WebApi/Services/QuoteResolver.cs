@@ -9,7 +9,7 @@ namespace EndPointEcommerce.WebApi.Services;
 
 public interface IQuoteResolver
 {
-    Task<Quote?> ResolveQuote(IPrincipal principal, HttpRequest request);
+    Task<Quote?> ResolveQuote(IPrincipal principal, HttpRequest request, string? quoteGuid = null);
 }
 
 public class QuoteResolver : IQuoteResolver
@@ -28,19 +28,14 @@ public class QuoteResolver : IQuoteResolver
         _sessionHelper = sessionHelper;
     }
 
-    public async Task<Quote?> ResolveQuote(IPrincipal principal, HttpRequest request)
+    public async Task<Quote?> ResolveQuote(IPrincipal principal, HttpRequest request, string? quoteGuid = null)
     {
-        if (_sessionHelper.IsAuthenticated(principal))
-        {
-            var quoteFromCustomer = await GetQuoteFromCustomer(principal);
-            var quoteFromCookie = await GetQuoteFromCookie(request);
+        Quote? quoteFromCookie = await GetQuoteFromCookie(request);
+        Quote? quoteFromGuid = await GetQuoteFromGuid(quoteGuid);
+        Quote? quoteFromCustomer = _sessionHelper.IsAuthenticated(principal) ?
+            await GetQuoteFromCustomer(principal) : null;
 
-            return await ResolveQuoteForSession(principal, quoteFromCustomer, quoteFromCookie);
-        }
-        else
-        {
-            return await GetQuoteFromCookie(request);
-        }
+        return await ResolveQuoteForSession(principal, quoteFromCustomer, quoteFromCookie, quoteFromGuid);
     }
 
     private async Task<Quote?> GetQuoteFromCustomer(IPrincipal principal)
@@ -59,35 +54,40 @@ public class QuoteResolver : IQuoteResolver
         return await _quoteRepository.FindOpenByIdAsync(quoteId.Value);
     }
 
-    // Handles the case when a user starts a quote as a guest and then logs in.
-    // Makes sure that, after login, the quote is associated with the customer,
-    // and that any items they had added as guests get carried over.
+    private async Task<Quote?> GetQuoteFromGuid(string? quoteGuid)
+    {
+        if (!Guid.TryParse(quoteGuid, out var parsedGuid)) return null;
+
+        return await _quoteRepository.FindOpenByGuidAsync(parsedGuid);
+    }
+
+    // Handles the case when merging quotes is necessary.
+    // For example, when a user starts a quote as a guest and then logs in.
+    // Or when they fetch a quote by GUID, when they already have a customer or cookie quote.
     private async Task<Quote?> ResolveQuoteForSession(
         IPrincipal principal,
         Quote? quoteFromCustomer,
-        Quote? quoteFromCookie
+        Quote? quoteFromCookie,
+        Quote? quoteFromGuid
     ) {
-        if (quoteFromCookie != null)
-        {
-            // If the logged in user has no quote...
-            // Then turn the guest quote into a customer quote and return that.
-            if (quoteFromCustomer == null)
-            {
-                await AssignToCustomer(principal, quoteFromCookie);
-                return quoteFromCookie;
-            }
-            // If the logged in user has a quote and it is different than the one from the cookie...
-            // Then copy the guest quote into the customer quote and close the guest quote.
-            else if (!quoteFromCustomer.Equals(quoteFromCookie))
-            {
-                await MergeQuotes(quoteFromCustomer, quoteFromCookie);
-                await CloseQuote(quoteFromCookie);
+        var selectedQuote = quoteFromCustomer ?? quoteFromCookie ?? quoteFromGuid;
+        if (selectedQuote is null) return null;
 
-                return quoteFromCustomer;
-            }
+        var otherQuotes = new[] { quoteFromCookie, quoteFromGuid }
+            .OfType<Quote>()
+            .Where(quote => !quote.Equals(selectedQuote))
+            .DistinctBy(quote => quote.Id);
+
+        foreach (var source in otherQuotes)
+        {
+            await MergeQuotes(selectedQuote, source);
+            await CloseQuote(source);
         }
 
-        return quoteFromCustomer;
+        if (_sessionHelper.IsAuthenticated(principal) && selectedQuote != null)
+            await AssignToCustomer(principal, selectedQuote);
+
+        return selectedQuote;
     }
 
     private async Task AssignToCustomer(IPrincipal principal, Quote quoteFromCookie)
@@ -96,15 +96,15 @@ public class QuoteResolver : IQuoteResolver
         await _quoteRepository.UpdateAsync(quoteFromCookie);
     }
 
-    private async Task MergeQuotes(Quote quoteFromCustomer, Quote quoteFromCookie)
+    private async Task MergeQuotes(Quote to, Quote from)
     {
-        quoteFromCustomer.IncludeItemsFrom(quoteFromCookie);
-        await _quoteRepository.UpdateAsync(quoteFromCustomer);
+        to.IncludeItemsFrom(from);
+        await _quoteRepository.UpdateAsync(to);
     }
 
-    private async Task CloseQuote(Quote quoteFromCookie)
+    private async Task CloseQuote(Quote quote)
     {
-        quoteFromCookie.Close();
-        await _quoteRepository.UpdateAsync(quoteFromCookie);
+        quote.Close();
+        await _quoteRepository.UpdateAsync(quote);
     }
 }

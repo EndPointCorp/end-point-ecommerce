@@ -2,18 +2,22 @@
 
 using System.ComponentModel.DataAnnotations;
 using EndPointEcommerce.Domain.Validation;
+using Microsoft.EntityFrameworkCore;
 
 namespace EndPointEcommerce.Domain.Entities;
 
 /// <summary>
 /// Entity that holds the quote/cart information before a purchase is completed.
 /// </summary>
+[Index(nameof(Guid), IsUnique = true)]
 public class Quote: BaseAuditEntity
 {
     public Customer? Customer { get; set; }
     public int? CustomerId { get; set; }
     public Coupon? Coupon { get; set; }
     public int? CouponId { get; set; }
+
+    public Guid Guid { get; set; } = Guid.NewGuid();
 
     [Display(Name = "Is open?")]
     public bool IsOpen { get; set; } = true;

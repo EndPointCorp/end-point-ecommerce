@@ -34,6 +34,7 @@ public class EndPointEcommerceDbContext : DbContext
     public DbSet<State> States { get; set; }
 
     public DbSet<SiteContent> SiteContents { get; set; }
+    public DbSet<Setting> Settings { get; set; }
 
     public EndPointEcommerceDbContext (DbContextOptions<EndPointEcommerceDbContext> options) : base(options) { }
 
@@ -68,6 +69,10 @@ public class EndPointEcommerceDbContext : DbContext
             .HasOne(q => q.ShippingAddress)
             .WithMany()
             .HasForeignKey(q => q.ShippingAddressId);
+
+        modelBuilder.Entity<Quote>()
+            .Property(q => q.Guid)
+            .HasDefaultValueSql("gen_random_uuid()");
 
         SeedData(modelBuilder);
     }
@@ -396,6 +401,10 @@ public class EndPointEcommerceDbContext : DbContext
         modelBuilder.Entity<SiteContent>().HasData(
             new SiteContent { Id = 1, Name = "homepage_content", Content = string.Empty },
             new SiteContent { Id = 2, Name = "site_message", Content = string.Empty }
+        );
+
+        modelBuilder.Entity<Setting>().HasData(
+            new Setting { Id = 1, Key = Setting.GoogleUcpApiKey, Value = null }
         );
     }
 }
