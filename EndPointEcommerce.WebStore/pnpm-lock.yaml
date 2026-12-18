@@ -22,8 +22,8 @@ importers:
         specifier: 3.7.0
         version: 3.7.0(esbuild@0.28.2)(sass-embedded@1.108.2)
       sass:
-        specifier: 1.108.2
-        version: 1.108.2
+        specifier: 1.109.0
+        version: 1.109.0
 
 packages:
 
@@ -475,6 +475,11 @@ packages:
     engines: {node: '>=20.19.0'}
     hasBin: true
 
+  sass@1.109.0:
+    resolution: {integrity: sha512-tjCm9Z8mutJQqosjpjrupwdUNo47XyH7l4oqvURS/Gyz1WlBeEV+Jo0ZOyhlIZrmFi+2Zz196Sa/bkX8l1lPRw==}
+    engines: {node: '>=20.19.0'}
+    hasBin: true
+
   source-map-js@1.2.1:
     resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
     engines: {node: '>=0.10.0'}
@@ -663,7 +668,7 @@ snapshots:
     dependencies:
       esbuild: 0.28.2
       resolve: 1.22.14
-      sass: 1.108.2
+      sass: 1.109.0
       sass-embedded: 1.108.2
 
   esbuild@0.28.2:
@@ -826,6 +831,15 @@ snapshots:
       sass-embedded-win32-x64: 1.108.2
 
   sass@1.108.2:
+    dependencies:
+      chokidar: 5.0.0
+      immutable: 5.2.1
+      source-map-js: 1.2.1
+    optionalDependencies:
+      '@parcel/watcher': 2.6.0
+    optional: true
+
+  sass@1.109.0:
     dependencies:
       chokidar: 5.0.0
       immutable: 5.2.1

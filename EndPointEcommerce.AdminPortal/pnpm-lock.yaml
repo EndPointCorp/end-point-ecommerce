@@ -18,8 +18,8 @@ importers:
         specifier: 2.9.4
         version: 2.9.4
       datatables.net-bs5:
-        specifier: 3.1.6
-        version: 3.1.6
+        specifier: 3.1.8
+        version: 3.1.8
       jquery:
         specifier: 4.1.0
         version: 4.1.0
@@ -37,8 +37,8 @@ importers:
         specifier: 3.7.0
         version: 3.7.0(esbuild@0.28.2)(sass-embedded@1.108.2)
       sass:
-        specifier: 1.108.2
-        version: 1.108.2
+        specifier: 1.109.0
+        version: 1.109.0
 
 packages:
 
@@ -320,11 +320,11 @@ packages:
   colorjs.io@0.7.1:
     resolution: {integrity: sha512-LY7OHnJZxHwT5UlzNa9bbhHHDbzB6yE5+3MIPwJEQKRvSCt/T4G7epsj+9j2BExUIIfXFIJGsIXUKdfrK9Q5tA==}
 
-  datatables.net-bs5@3.1.6:
-    resolution: {integrity: sha512-1ajIPTG2t7SdKh4ggd1hPtfpjubDDor2V2g3tunQ1fN9VYIQV7hyBQcy1p8DOF5JwXUAAe/iiPRBvNMJaNS9uw==}
+  datatables.net-bs5@3.1.8:
+    resolution: {integrity: sha512-vLpD+1FP1nPFo+G+kEtRQsCv03LnqbUmz7Fu3DbQFjkLeBa7fhN3H1wh7OkoP3ms0RFVlD4L6mV21JTKLqiExg==}
 
-  datatables.net@3.1.6:
-    resolution: {integrity: sha512-gHQ2TCiDmN7t5FajFAnCiT8AYxLOtmVaDZELedy79mStrRqxJM7yIU/suknM77b5FeqXrHEYDsitAz8jZGJ1Dw==}
+  datatables.net@3.1.8:
+    resolution: {integrity: sha512-Om8spX39z/egllPF8LMT1nk16b5hKvh+ET3XpBZkKzqlkx9wSh1/wI5qyLR+FlOpAZEBewtBLWbWFKY0k4B+5g==}
 
   dayjs@1.11.23:
     resolution: {integrity: sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==}
@@ -554,6 +554,11 @@ packages:
     engines: {node: '>=20.19.0'}
     hasBin: true
 
+  sass@1.109.0:
+    resolution: {integrity: sha512-tjCm9Z8mutJQqosjpjrupwdUNo47XyH7l4oqvURS/Gyz1WlBeEV+Jo0ZOyhlIZrmFi+2Zz196Sa/bkX8l1lPRw==}
+    engines: {node: '>=20.19.0'}
+    hasBin: true
+
   simple-datatables@10.4.0:
     resolution: {integrity: sha512-GV42SHgfnrl/oq/J1l1p0lmYgdnZSKJ5sURd4GmtJeq7LdGncLDlzxpmmcfjGICg+LjFHpQU4DiVYS+bK2HQbA==}
 
@@ -758,11 +763,11 @@ snapshots:
 
   colorjs.io@0.7.1: {}
 
-  datatables.net-bs5@3.1.6:
+  datatables.net-bs5@3.1.8:
     dependencies:
-      datatables.net: 3.1.6
+      datatables.net: 3.1.8
 
-  datatables.net@3.1.6: {}
+  datatables.net@3.1.8: {}
 
   dayjs@1.11.23: {}
 
@@ -777,7 +782,7 @@ snapshots:
     dependencies:
       esbuild: 0.28.2
       resolve: 1.22.14
-      sass: 1.108.2
+      sass: 1.109.0
       sass-embedded: 1.108.2
 
   esbuild@0.28.2:
@@ -969,6 +974,15 @@ snapshots:
       sass-embedded-win32-x64: 1.108.2
 
   sass@1.108.2:
+    dependencies:
+      chokidar: 5.0.0
+      immutable: 5.2.1
+      source-map-js: 1.2.1
+    optionalDependencies:
+      '@parcel/watcher': 2.6.0
+    optional: true
+
+  sass@1.109.0:
     dependencies:
       chokidar: 5.0.0
       immutable: 5.2.1

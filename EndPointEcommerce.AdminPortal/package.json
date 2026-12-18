@@ -12,7 +12,7 @@
     "@fortawesome/fontawesome-free": "7.3.1",
     "bootstrap": "5.3.9",
     "chart.js": "2.9.4",
-    "datatables.net-bs5": "3.1.6",
+    "datatables.net-bs5": "3.1.8",
     "jquery": "4.1.0",
     "quill": "2.0.3",
     "simple-datatables": "10.4.0"
@@ -20,6 +20,6 @@
   "devDependencies": {
     "esbuild": "0.28.2",
     "esbuild-sass-plugin": "3.7.0",
-    "sass": "1.108.2"
+    "sass": "1.109.0"
   }
 }
