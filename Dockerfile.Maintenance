@@ -33,6 +33,7 @@ COPY --chown=app EndPointEcommerce.RazorTemplates/EndPointEcommerce.RazorTemplat
 COPY --chown=app EndPointEcommerce.Tests/EndPointEcommerce.Tests.csproj ./EndPointEcommerce.Tests/
 COPY --chown=app EndPointEcommerce.WebApi/EndPointEcommerce.WebApi.csproj ./EndPointEcommerce.WebApi/
 COPY --chown=app EndPointEcommerce.WebStore/EndPointEcommerce.WebStore.csproj ./EndPointEcommerce.WebStore/
+COPY --chown=app EndPointEcommerce.WebStoreBrowserTests/EndPointEcommerce.WebStoreBrowserTests.csproj ./EndPointEcommerce.WebStoreBrowserTests/
 RUN dotnet restore
 
 # copy everything else
@@ -44,6 +45,7 @@ COPY --chown=app EndPointEcommerce.RazorTemplates/. ./EndPointEcommerce.RazorTem
 COPY --chown=app EndPointEcommerce.Tests/. ./EndPointEcommerce.Tests/
 COPY --chown=app EndPointEcommerce.WebApi/. ./EndPointEcommerce.WebApi/
 COPY --chown=app EndPointEcommerce.WebStore/. ./EndPointEcommerce.WebStore/
+COPY --chown=app EndPointEcommerce.WebStoreBrowserTests/. ./EndPointEcommerce.WebStoreBrowserTests/
 
 # helper scripts
 COPY --chown=app deploy-utils/maintenance/check-migrations.sh ./bin/

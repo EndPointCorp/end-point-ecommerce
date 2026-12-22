@@ -21,6 +21,7 @@ COPY EndPointEcommerce.RazorTemplates/EndPointEcommerce.RazorTemplates.csproj ./
 COPY EndPointEcommerce.Tests/EndPointEcommerce.Tests.csproj ./EndPointEcommerce.Tests/
 COPY EndPointEcommerce.WebApi/EndPointEcommerce.WebApi.csproj ./EndPointEcommerce.WebApi/
 COPY EndPointEcommerce.WebStore/EndPointEcommerce.WebStore.csproj ./EndPointEcommerce.WebStore/
+COPY EndPointEcommerce.WebStoreBrowserTests/EndPointEcommerce.WebStoreBrowserTests.csproj ./EndPointEcommerce.WebStoreBrowserTests/
 RUN dotnet restore
 
 # copy everything else
@@ -32,6 +33,7 @@ COPY EndPointEcommerce.RazorTemplates/. ./EndPointEcommerce.RazorTemplates/
 COPY EndPointEcommerce.Tests/. ./EndPointEcommerce.Tests/
 COPY EndPointEcommerce.WebApi/. ./EndPointEcommerce.WebApi/
 COPY EndPointEcommerce.WebStore/. ./EndPointEcommerce.WebStore/
+COPY EndPointEcommerce.WebStoreBrowserTests/. ./EndPointEcommerce.WebStoreBrowserTests/
 
 # build app
 WORKDIR /source/EndPointEcommerce.WebStore

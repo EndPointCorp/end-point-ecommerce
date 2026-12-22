@@ -1,0 +1,6 @@
+{
+  "$schema": "https://xunit.net/schema/current/xunit.runner.schema.json",
+  "parallelize-assembly": false,
+  "parallelize-test-collections": false,
+  "parallel-mode": "none"
+}

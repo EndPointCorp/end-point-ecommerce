@@ -7,4 +7,5 @@
   <Project Path="EndPointEcommerce.Tests/EndPointEcommerce.Tests.csproj" />
   <Project Path="EndPointEcommerce.WebApi/EndPointEcommerce.WebApi.csproj" />
   <Project Path="EndPointEcommerce.WebStore/EndPointEcommerce.WebStore.csproj" />
+  <Project Path="EndPointEcommerce.WebStoreBrowserTests/EndPointEcommerce.WebStoreBrowserTests.csproj" />
 </Solution>
