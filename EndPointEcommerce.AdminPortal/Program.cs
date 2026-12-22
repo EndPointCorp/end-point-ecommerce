@@ -20,6 +20,7 @@ public class Program
 
         // Optional config for local environment overrides, mainly useful during local development
         builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true);
+        builder.Configuration.AddEnvironmentVariables();
 
         // Add services to the container.
         builder.Services.AddRazorPages();
