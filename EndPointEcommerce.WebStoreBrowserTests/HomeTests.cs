@@ -3,34 +3,18 @@
 using EndPointEcommerce.Domain.Entities;
 using EndPointEcommerce.WebStoreBrowserTests.Fixtures;
 using Microsoft.Playwright;
-using Microsoft.Playwright.Xunit.v3;
 using Xunit;
 
 namespace EndPointEcommerce.WebStoreBrowserTests;
 
-public sealed class HomeTests : PageTest, IClassFixture<DatabaseFixture>
+public sealed class HomeTests : WebStorePageTest
 {
-    private readonly DatabaseFixture _database;
-
-    private readonly string _webStoreUrl;
-
-    public HomeTests(WebAppsFixture webApps, DatabaseFixture database)
-    {
-        _database = database;
-        _webStoreUrl = webApps.WebStoreUrl.ToString();
-    }
-
-    public override BrowserNewContextOptions ContextOptions()
-    {
-        var options = base.ContextOptions();
-        options.IgnoreHTTPSErrors = true;
-        return options;
-    }
+    public HomeTests(WebStoreTestEnvFixture env) : base(env) { }
 
     [Fact]
     public async Task HasTitle()
     {
-        await Page.GotoAsync(_webStoreUrl);
+        await Page.GotoAsync(WebStoreUrl);
 
         await Expect(Page).ToHaveTitleAsync("End Point Ecommerce");
     }
@@ -38,7 +22,7 @@ public sealed class HomeTests : PageTest, IClassFixture<DatabaseFixture>
     [Fact]
     public async Task Home_displays_product_loaded_from_the_api()
     {
-        await using (var dbContext = _database.CreateDbContext())
+        await using (var dbContext = Database.CreateDbContext())
         {
             dbContext.Products.Add(new Product
             {
@@ -51,7 +35,7 @@ public sealed class HomeTests : PageTest, IClassFixture<DatabaseFixture>
             await dbContext.SaveChangesAsync(TestContext.Current.CancellationToken);
         }
 
-        await Page.GotoAsync(_webStoreUrl);
+        await Page.GotoAsync(WebStoreUrl);
 
         await Expect(Page.GetByRole(AriaRole.Heading, new()
         {

@@ -7,19 +7,13 @@ using Microsoft.Extensions.Configuration;
 
 namespace EndPointEcommerce.WebStoreBrowserTests.Fixtures;
 
-public sealed class DatabaseFixture : IDisposable
+public sealed class DatabaseFixture
 {
     public IConfiguration Configuration { get; private set; }
 
     public DatabaseFixture()
     {
         Configuration = ConfigurationLoader.LoadConfiguration();
-        ResetDatabase();
-    }
-
-    public void Dispose()
-    {
-        ResetDatabase();
     }
 
     public EndPointEcommerceDbContext CreateDbContext()
@@ -35,10 +29,16 @@ public sealed class DatabaseFixture : IDisposable
         return new EndPointEcommerceDbContext(options);
     }
 
-    private void ResetDatabase()
+    public void Recreate()
     {
         using var dbContext = CreateDbContext();
         dbContext.Database.EnsureDeleted();
         dbContext.Database.EnsureCreated();
+    }
+
+    public void Truncate()
+    {
+        using var dbContext = CreateDbContext();
+        dbContext.Database.ExecuteSqlRaw("TRUNCATE TABLE products, categories, images, quotes, quote_items, orders, order_items, coupons, customers, users, user_claims, role_claims, user_roles, addresses RESTART IDENTITY CASCADE");
     }
 }

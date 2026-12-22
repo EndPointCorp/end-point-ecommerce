@@ -6,15 +6,17 @@ using EndPointEcommerce.Tests.Fixtures;
 using Microsoft.Extensions.Configuration;
 using Xunit;
 
-[assembly: AssemblyFixture(typeof(EndPointEcommerce.WebStoreBrowserTests.Fixtures.WebAppsFixture))]
+[assembly: AssemblyFixture(typeof(EndPointEcommerce.WebStoreBrowserTests.Fixtures.WebStoreTestEnvFixture))]
 
 namespace EndPointEcommerce.WebStoreBrowserTests.Fixtures;
 
-// Starts the WebApi and the WebStore once for the whole test run, and stops them when the run ends.
-public sealed class WebAppsFixture : IAsyncLifetime
+// Starts the WebApi and the WebStore, and recreates the database once for the whole test run.
+// Stops them when the run ends.
+public sealed class WebStoreTestEnvFixture : IAsyncLifetime
 {
     public Uri WebApiUrl { get; private set; }
     public Uri WebStoreUrl { get; private set; }
+    public DatabaseFixture Database { get; private set; }
 
     private static readonly TimeSpan _startupTimeout = TimeSpan.FromMinutes(3);
 
@@ -27,9 +29,10 @@ public sealed class WebAppsFixture : IAsyncLifetime
     private Process? _webApi;
     private Process? _webStore;
 
-    public WebAppsFixture()
+    public WebStoreTestEnvFixture()
     {
         _configuration = ConfigurationLoader.LoadConfiguration();
+        Database = new DatabaseFixture();
 
         WebApiUrl = new(_configuration.GetValue<string>("WebApiUrl")!);
         WebStoreUrl = new(_configuration.GetValue<string>("WebStoreUrl")!);
@@ -42,6 +45,9 @@ public sealed class WebAppsFixture : IAsyncLifetime
     public async ValueTask InitializeAsync()
     {
         Console.WriteLine("Initializing WebAppsFixture...");
+
+        Console.WriteLine("Recreating database...");
+        Database.Recreate();
 
         Console.WriteLine("Ensuring ports are free...");
         EnsurePortIsFree(WebApiUrl);
