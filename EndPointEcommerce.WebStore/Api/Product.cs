@@ -13,7 +13,7 @@ public record Product(
 
     bool IsDiscounted,
     decimal BasePrice,
-    decimal DiscountedPrice,
+    decimal? DiscountedPrice,
 
     string MainImageUrl,
     string ThumbnailImageUrl
