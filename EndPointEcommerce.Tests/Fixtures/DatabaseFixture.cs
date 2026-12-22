@@ -50,8 +50,6 @@ public class DatabaseFixture
             // .EnableSensitiveDataLogging()
             .Options;
 
-        var dbContext = new EndPointEcommerceDbContext(options);
-
-        return dbContext;
+        return new EndPointEcommerceDbContext(options);
     }
 }

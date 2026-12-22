@@ -14,7 +14,7 @@ public static class ConfigurationLoader
             .ConfigureAppConfiguration((context, builder) =>
             {
                 // Optional config for local environment overrides, mainly useful during local development
-                builder.AddJsonFile("appsettings.Local.json",optional: true);
+                builder.AddJsonFile("appsettings.Local.json", optional: true);
             })
             .Build();
         return host.Services.GetRequiredService<IConfiguration>();
